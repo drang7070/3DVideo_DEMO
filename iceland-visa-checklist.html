@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冰岛个人旅游签证材料清单</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      color: #18313b;
+      background: #eef4f4;
+      --muted: #4c6570;
+      --accent: #0d695e;
+      --line: #d9e6e5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.65; }
+    main { width: min(1120px, 100% - 36px); margin: 32px auto 48px; }
+    header, .person, .references { border-radius: 18px; }
+    header { padding: clamp(20px, 4vw, 38px); background: #133c45; color: #fff; }
+    header p { color: #dfefee; margin: 9px 0 0; }
+    h1, h2, h3 { line-height: 1.3; margin: 0; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); }
+    h2 { font-size: 1.35rem; }
+    h3 { font-size: .94rem; color: var(--muted); margin: 20px 0 6px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .88rem; margin-top: 16px; }
+    .applicants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
+    .person, .references { background: #fff; border: 1px solid var(--line); padding: clamp(14px, 3vw, 23px); }
+    .person-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .count { color: var(--accent); font-size: .87rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    progress { display: block; width: 100%; height: 8px; margin-top: 12px; border: 0; border-radius: 6px; overflow: hidden; background: #e4eeee; accent-color: var(--accent); }
+    progress::-webkit-progress-bar { background: #e4eeee; }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+    progress::-moz-progress-bar { background: var(--accent); border-radius: 6px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .item { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .item:last-child { border-bottom: 0; }
+    .item label { display: grid; grid-template-columns: 21px minmax(0, 1fr); gap: 9px; cursor: pointer; }
+    input[type="checkbox"] { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+    .item-name { font-size: .97rem; font-weight: 650; }
+    .item-note { margin: 2px 0 0 30px; color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+    .item:has(input:checked) .item-name { color: var(--accent); }
+    a { color: #065f70; text-underline-offset: 3px; }
+    a:hover { color: #123c45; }
+    :focus-visible { outline: 2px solid #047388; outline-offset: 3px; }
+    .guidance { background: #edf6f4; border-radius: 8px; padding: 8px 10px; color: #314c54; font-size: .86rem; margin: 8px 0 1px; }
+    .references h2 { margin-bottom: 10px; }
+    .references li { padding: 6px 0; }
+    .form-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .form-links li { background: #edf6f4; border-radius: 8px; padding: 10px 12px; }
+    .form-links a { display: block; }
+    .form-links a:first-child { font-weight: 650; }
+    .form-links a + a { font-size: .84rem; }
+    .source-links { display: flex; flex-wrap: wrap; column-gap: 16px; font-size: .9rem; }
+    @media (max-width: 740px) {
+      .applicants, .form-links { grid-template-columns: minmax(0, 1fr); }
+      main { margin-top: 16px; }
+    }
+    @media print {
+      :root, header, .guidance, .form-links li { background: #fff; color: #000; }
+      main { width: 100%; margin: 0; }
+      header { padding: 0; }
+      header p { color: #000; }
+      .applicants { display: block; }
+      .person + .person { break-before: page; }
+      .person, .references { border: 0; padding: 0; }
+      .item { break-inside: avoid; }
+      #save-status, progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>冰岛个人旅游签证材料清单</h1>
+      <p>两人各自勾选。适用于在中国大陆递交、持中国大陆普通护照、以冰岛为主要目的地的短期旅游申请。</p>
+      <div class="meta">
+        <span>资料核对于 <time datetime="2026-12-02">2026 年 12 月 2 日</time></span>
+        <span id="save-status" role="status"></span>
+      </div>
+    </header>
+
+    <noscript><p>请在浏览器中启用 JavaScript，以显示清单并记录勾选进度。</p></noscript>
+    <div class="applicants" id="applicants"></div>
+
+    <section class="references" aria-labelledby="references-heading">
+      <h2 id="references-heading">空白表格与官方来源</h2>
+      <ul class="form-links">
+        <li>
+          <a href="https://www.vfsglobal.com/one-pager/iceland/china/chinese/pdf/Schengen-Visa-Form-EN-CN-Mar-2025.pdf" target="_blank" rel="noopener">申根签证申请表（官方下载）</a>
+        </li>
+        <li>
+          <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/5oJvYvOoDtOy6wVp6IjzRS/4bcf2520fa051398952fb8cf4732327a/Consent_Form_version_6.pdf" target="_blank" rel="noopener">VFS 个人信息处理同意函（官方下载）</a>
+        </li>
+        <li>
+          <a href="https://www.vfsglobal.com/one-pager/iceland/china/english/pdf/Individual-Tourism-checklist-EN.pdf" target="_blank" rel="noopener">个人旅游签证材料审核表（官方下载）</a>
+          <a href="https://www.vfsglobal.com/one-pager/iceland/china/chinese/pdf/Individual-Tourism-checklist-CN.pdf" target="_blank" rel="noopener">VFS 中文入口同版审核表</a>
+        </li>
+      </ul>
+      <ul class="source-links">
+        <li><a href="https://eng.menntamalaraduneyti.is/ministries/diplomatic-missions/beijing-china/visa-to-iceland/" target="_blank" rel="noopener">冰岛驻华使馆签证指引</a></li>
+        <li><a href="https://www.vfsglobal.com/one-pager/iceland/china/chinese/index.html" target="_blank" rel="noopener">VFS 旅游签证说明</a></li>
+        <li><a href="https://visa.vfsglobal.com/chn/zh/isl/" target="_blank" rel="noopener">VFS 预约入口</a></li>
+        <li><a href="https://visa.vfsglobal.com/chn/en/isl/attend-centre/what-to-bring" target="_blank" rel="noopener">VFS 递交当天携带材料</a></li>
+        <li><a href="https://visa.vfsglobal.com/chn/en/isl/contact-us" target="_blank" rel="noopener">联系 VFS 冰岛签证中心</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <template id="person-template">
+    <article class="person">
+      <div class="person-heading">
+        <h2></h2>
+        <span class="count" aria-live="polite"></span>
+      </div>
+      <progress></progress>
+    </article>
+  </template>
+
+  <template id="item-template">
+    <li class="item">
+      <label><input type="checkbox"><span class="item-name"></span></label>
+      <p class="item-note"></p>
+    </li>
+  </template>
+
+  <script>
+    const commonItems = [
+      { id: "application", name: "申根签证申请表", note: "每人用英文填写一份，姓名与护照一致，打印并本人签字。主要目的地与首次进入申根区的国家按实际行程分别填写。", form: 0 },
+      { id: "passport", name: "护照原件", note: "近 10 年内签发，离开申根区后仍至少有效 3 个月，且至少有两页空白签证页。" },
+      { id: "photo", name: "白底近照 1 张", note: "35 × 45 毫米，6 个月内拍摄，清晰、未经修图。" },
+      { id: "insurance", name: "申根旅行医疗保险", note: "覆盖整个申根区及全程，直至离开申根区的航班起飞。医疗保额至少 30,000 欧元，VFS 中国清单亦列 300,000 元人民币。保单按北京时间截止时，核对时差，必要时延后一天。" },
+      { id: "transport", name: "往返交通预订凭证", note: "往返机票预订单或电子客票行程单均可，预订即可。若前往其他申根国家，另附相关申根区内交通凭证。" },
+      { id: "itinerary", name: "逐日旅行行程单", note: "按日期写明城市、主要活动、交通和当晚住宿，覆盖整个申根停留期，与机票和住宿日期一致。可用现有旅行计划整理英文版。" },
+      { id: "accommodation", name: "全程住宿证明", note: "酒店、民宿或其他住宿预订覆盖申根区内每晚住宿，核对入住人、地址及入住和退房日期。共用订单应能对应两名申请人。" },
+      { id: "identity", name: "中国居民身份证", note: "带原件，提交正反面复印件 1 份，无需翻译。" },
+      { id: "hukou", name: "户口本", note: "复印所有有内容的页面，无需翻译。" }
+    ];
+
+    const submissionItems = [
+      { id: "consent", name: "VFS 个人信息处理同意函", note: "每人各填一份，打印、签名并写日期。若还没有申请编号，可现场确认填法。", form: 1 },
+      { id: "review", name: "个人旅游签证材料审核表", note: "可打印带到签证中心。第 1–2 页由工作人员勾选，审核后在第 4 页的申请人签字栏签名并写日期。", form: 2 },
+      { id: "appointment", name: "VFS 预约确认邮件打印件", note: "预约后打印确认邮件，递签当天携带。若在线购买了额外服务，一并带收据。" }
+    ];
+
+    const people = [
+      {
+        id: "employed", name: "申请人 1 · 在职人员",
+        identityTitle: "在职证明",
+        identityItems: [
+          { id: "employment-letter", name: "公司在职证明", checked: true, note: "英文原件或中文原件附英文翻译。用公司抬头纸，签字、注明日期并盖公章。核对公司地址、电话和传真，签字人姓名及职务，以及你的姓名、职务、薪资、供职年限和准假日期。" },
+          { id: "business-license", name: "公司营业执照复印件", checked: true, note: "随在职证明递交。若手上是原件，复印一份。" }
+        ],
+        financialNote: "连续最近 3 个月的银行流水或对账单，优先选有工资入账和日常交易的账户。存款证明或信用卡账单不能替代。"
+      },
+      {
+        id: "student", name: "申请人 2 · 在校研究生",
+        identityTitle: "在读身份材料（建议准备）",
+        identityNote: "按成年、以旅游为目的的研究生整理。冰岛公开旅游审核表未单列成年学生材料，也未提供专用在读模板。以下材料用于说明在读身份，具体递交格式可向 VFS 确认。",
+        identityItems: [
+          { id: "enrollment", name: "学校在读证明原件", note: "请研究生院、学院或学校有权部门开具。优先用英文或中英双语，中文原件可附英文翻译。建议用学校抬头纸，写明姓名、研究生层次、专业、入学时间、当前在读状态、学校地址及电话、开具日期，并请经办人署名、注明职务并盖章。" },
+          { id: "student-card", name: "研究生学生证", note: "备原件及个人信息、有效注册页复印件。若学校仅发电子证，可备可核验的学籍材料并向 VFS 确认可接受的形式。" }
+        ],
+        financialNote: "准备本人连续最近 3 个月的银行流水或对账单。奖学金、助研津贴等可附证明。由父母或其他人承担费用时，另看下方的资助材料。",
+        conditionalItems: [
+          { id: "school-leave", name: "准假证明或假期说明", note: "如行程占用教学或科研安排，建议在在读证明中写明准假起止日期，或另附签字盖章的准假说明。若在寒暑假，可备校历或学校假期通知。" },
+          { id: "sponsor", name: "签字资助函及出资方证明", note: "如由父母或其他人出资，可参照使馆清单中的第三方资助要求，准备签字资助函（写明承担费用的范围）、出资人工作及收入证明、近 3 个月银行流水和护照复印件。另备关系证明，并向 VFS 核对可接受的身份证件、关系证明及公证要求。" }
+        ]
+      }
+    ];
+
+    const storageKey = "iceland-visa-checklist:" + location.pathname;
+    const status = document.querySelector("#save-status");
+    let saved = {};
+    let canSave = true;
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      if (stored && typeof stored === "object" && !Array.isArray(stored)) saved = stored;
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) canSave = false;
+    }
+
+    function showSaveStatus() {
+      status.textContent = canSave ? "勾选进度保存在当前浏览器" : "当前浏览器无法保存，关闭页面前请记录进度";
+    }
+
+    function saveProgress() {
+      if (!canSave) return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch {
+        canSave = false;
+        showSaveStatus();
+      }
+    }
+
+    const forms = [...document.querySelectorAll(".form-links li > a:first-child")];
+
+    function appendSection(card, person, title, items, tracked, updateProgress, guidance) {
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      card.append(heading);
+      if (guidance) {
+        const note = document.createElement("p");
+        note.className = "guidance";
+        note.textContent = guidance;
+        card.append(note);
+      }
+
+      const list = document.createElement("ul");
+      for (const item of items) {
+        const row = document.querySelector("#item-template").content.firstElementChild.cloneNode(true);
+        const checkbox = row.querySelector("input");
+        const note = row.querySelector(".item-note");
+        const id = person.id + "-" + item.id;
+        checkbox.id = id;
+        note.id = id + "-note";
+        checkbox.setAttribute("aria-describedby", note.id);
+        checkbox.checked = typeof saved[id] === "boolean" ? saved[id] : Boolean(item.checked);
+        row.querySelector(".item-name").textContent = item.name;
+        note.textContent = item.note;
+        if (item.form !== undefined) {
+          const link = forms[item.form].cloneNode(true);
+          link.textContent = "打开 PDF";
+          link.setAttribute("aria-label", "打开 " + item.name + " PDF");
+          note.append(" ", link);
+        }
+        if (tracked) tracked.push(checkbox);
+        checkbox.addEventListener("change", () => {
+          saved[id] = checkbox.checked;
+          saveProgress();
+          updateProgress();
+        });
+        list.append(row);
+      }
+      card.append(list);
+    }
+
+    for (const person of people) {
+      const card = document.querySelector("#person-template").content.firstElementChild.cloneNode(true);
+      const heading = card.querySelector("h2");
+      heading.id = person.id + "-heading";
+      heading.textContent = person.name;
+      card.setAttribute("aria-labelledby", heading.id);
+      const count = card.querySelector(".count");
+      const progress = card.querySelector("progress");
+      progress.setAttribute("aria-label", person.name + "准备进度");
+      const tracked = [];
+
+      function updateProgress() {
+        const complete = tracked.filter(checkbox => checkbox.checked).length;
+        count.textContent = "已准备 " + complete + " / " + tracked.length;
+        progress.max = tracked.length;
+        progress.value = complete;
+      }
+
+      appendSection(card, person, person.identityTitle, person.identityItems, tracked, updateProgress, person.identityNote);
+      const applicationNote = person.id === "student"
+        ? "第 21 项填写学生身份，第 22 项填写学校名称和地址，旅行目的选旅游。"
+        : "";
+      const coreItems = [
+        { ...commonItems[0], note: commonItems[0].note + applicationNote },
+        ...commonItems.slice(1),
+        { id: "finances", name: "资金证明", note: person.financialNote }
+      ];
+      appendSection(card, person, "个人与行程材料", coreItems, tracked, updateProgress);
+      appendSection(card, person, "递签凭证", submissionItems, tracked, updateProgress);
+      if (person.conditionalItems) {
+        appendSection(card, person, "按情况准备", person.conditionalItems, null, updateProgress, "根据行程和出资方式选用。上方进度统计常规与身份材料。");
+      }
+      document.querySelector("#applicants").append(card);
+      updateProgress();
+    }
+    showSaveStatus();
+  </script>
+</body>
+</html>
